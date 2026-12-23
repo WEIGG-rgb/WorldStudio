@@ -3,7 +3,7 @@
 const container=document.createElement('div')
 container.id='ws-studio';container.hidden=true
 const root=container.attachShadow({mode:'open'})
-root.innerHTML="<style>:host([hidden]){display:none!important}\n*{box-sizing:border-box}:host{position:fixed;inset:0;z-index:2147483645;overflow:auto;text-align:left;margin:0;background:#f4f3ee;color:#193d39;font:15px/1.7 system-ui,\"Microsoft JhengHei\",sans-serif}header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#123e38;color:white;padding:17px 4vw}header strong{font-size:20px}small,.muted{font-size:13px;color:#607672}header small{color:#b2cec6}nav{margin-left:auto}button,input,textarea,select{font:inherit;border:1px solid #cfdad4;border-radius:10px;background:white;color:inherit;padding:8px 13px;max-width:100%}button{cursor:pointer}button:hover{background:#e1f2ec;border-color:#4c907e;color:#16443c}button:disabled{opacity:.45;cursor:default}nav button{background:transparent;border-color:#58817b;font-size:14px}.primary{background:#116956;color:white;border-color:transparent}.gold{background:#ffdb8b;color:#263c34;border:none}main{width:min(1220px,94%);margin:24px auto;display:grid;grid-template-columns:1.45fr 1fr;gap:20px}section,aside,dialog{border-radius:18px;border:1px solid #dfe2da;background:#fff;padding:23px}section,aside{height:calc(100dvh - 125px);min-height:530px;display:flex;flex-direction:column}aside{background:#fbfcf9}h2,h3,p{margin:0 0 10px}h2{font-size:22px}h3{font-size:17px}.push{margin-left:auto}#chat,#sheet{overflow:auto;flex:1;padding:10px 4px;scrollbar-width:thin}.me,.bot{margin:12px 0;width:fit-content;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere}.me{margin-left:auto;background:#176758;color:white;border-radius:16px 16px 3px 16px;padding:10px 16px}.bot{background:#f1f5f1;padding:14px 17px;border-radius:3px 16px 16px 16px}.choice[aria-pressed=true]{background:#176758;color:white}.choice[aria-pressed=true]::before{content:\"✓ \"}.choice{margin:4px 6px 3px 0;text-align:left;font-size:14px}.spec{display:grid;width:100%;grid-template-columns:84px 1fr 16px;text-align:left;border:none;border-bottom:1px solid #e3e8e2;background:transparent;padding:10px 3px;border-radius:0;overflow-wrap:anywhere}.spec b{font-size:14px}textarea{width:100%;resize:vertical}footer{padding-top:12px;border-top:1px solid #e5e9e4}progress{width:100%;height:7px;accent-color:#248169}#notice{padding:9px 12px;background:#fff3d9;border-radius:9px;font-size:14px;margin:10px 0;max-height:120px;overflow:auto}dialog{width:min(680px,95vw);color:inherit;max-height:90dvh}dialog::backdrop{background:#0f29267a}dialog input,dialog select{width:100%;margin-bottom:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 system-ui}#busy{color:#a44826;overflow-wrap:anywhere}#art{background:#e4efe7;border-radius:14px;padding:17px;margin:8px 0;display:flex;align-items:center;gap:18px}svg{width:96px;flex-shrink:0}summary{cursor:pointer} @media(max-width:800px){main{grid-template-columns:1fr}section,aside{height:75dvh;padding:15px}nav{margin:0}header small{display:none}svg{width:60px}nav button{padding:6px 9px}}\n</style>\n<header><strong>◈　世界製卡室 v0.2.1</strong><small>WORLD STUDIO</small><nav><button data-call=\"drafts\">我的草稿</button><button data-call=\"importFile\">匯入草稿／卡片</button><button data-call=\"close\">回酒館 ×</button><button class=gold data-call=\"fresh\">＋ 新世界</button></nav></header>\n<input hidden type=file id=file accept=\".json\">\n<main><section><div class=row><h2>創作訪談</h2><small class=push id=save></small></div>\n<div id=chat aria-live=polite></div><div id=busy role=status></div>\n<footer><textarea id=answer rows=2 placeholder=\"直接回答，或說「把主線改成尋找失蹤的家人」\"></textarea><button data-call=\"suggest\">AI 建議</button><button data-call=\"interpret\">AI 解析</button><button data-call=\"undo\">上一步</button><button class=\"primary push\" data-call=\"send\">送出 ↵</button></footer></section>\n<aside><div class=row><h2>世界規格</h2><small class=push id=count></small></div><progress id=progress></progress><div id=notice></div><div id=sheet></div>\n<footer><button data-call=\"downloadDraft\">另存草稿</button><button class=\"primary push\" id=make data-call=\"make\">定案與 AI 生成 →</button></footer></aside></main>\n<dialog id=dlg><button style=\"float:right\" data-call=\"closeDlg\">關閉</button><div id=panel></div></dialog>\n"
+root.innerHTML="<style>:host([hidden]){display:none!important}\n*{box-sizing:border-box}:host{position:fixed;inset:0;z-index:2147483645;overflow:auto;text-align:left;margin:0;background:#f4f3ee;color:#193d39;font:15px/1.7 system-ui,\"Microsoft JhengHei\",sans-serif}header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#123e38;color:white;padding:17px 4vw}header strong{font-size:20px}small,.muted{font-size:13px;color:#607672}header small{color:#b2cec6}nav{margin-left:auto}button,input,textarea,select{font:inherit;border:1px solid #cfdad4;border-radius:10px;background:white;color:inherit;padding:8px 13px;max-width:100%}button{cursor:pointer}button:hover{background:#e1f2ec;border-color:#4c907e;color:#16443c}button:disabled{opacity:.45;cursor:default}nav button{background:transparent;border-color:#58817b;font-size:14px}.primary{background:#116956;color:white;border-color:transparent}.gold{background:#ffdb8b;color:#263c34;border:none}main{width:min(1220px,94%);margin:24px auto;display:grid;grid-template-columns:1.45fr 1fr;gap:20px}section,aside,dialog{border-radius:18px;border:1px solid #dfe2da;background:#fff;padding:23px}section,aside{height:calc(100dvh - 125px);min-height:530px;display:flex;flex-direction:column}aside{background:#fbfcf9}h2,h3,p{margin:0 0 10px}h2{font-size:22px}h3{font-size:17px}.push{margin-left:auto}#chat,#sheet{overflow:auto;flex:1;padding:10px 4px;scrollbar-width:thin}.me,.bot{margin:12px 0;width:fit-content;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere}.me{margin-left:auto;background:#176758;color:white;border-radius:16px 16px 3px 16px;padding:10px 16px}.bot{background:#f1f5f1;padding:14px 17px;border-radius:3px 16px 16px 16px}.choice[aria-pressed=true]{background:#176758;color:white}.choice[aria-pressed=true]::before{content:\"✓ \"}.choice{margin:4px 6px 3px 0;text-align:left;font-size:14px}.spec{display:grid;width:100%;grid-template-columns:84px 1fr 16px;text-align:left;border:none;border-bottom:1px solid #e3e8e2;background:transparent;padding:10px 3px;border-radius:0;overflow-wrap:anywhere}.spec b{font-size:14px}textarea{width:100%;resize:vertical}footer{padding-top:12px;border-top:1px solid #e5e9e4}progress{width:100%;height:7px;accent-color:#248169}#notice{padding:9px 12px;background:#fff3d9;border-radius:9px;font-size:14px;margin:10px 0;max-height:120px;overflow:auto}dialog{width:min(680px,95vw);color:inherit;max-height:90dvh}dialog::backdrop{background:#0f29267a}dialog input,dialog select{width:100%;margin-bottom:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 system-ui}#busy{color:#a44826;overflow-wrap:anywhere}#art{background:#e4efe7;border-radius:14px;padding:17px;margin:8px 0;display:flex;align-items:center;gap:18px}svg{width:96px;flex-shrink:0}summary{cursor:pointer} @media(max-width:800px){main{grid-template-columns:1fr}section,aside{height:75dvh;padding:15px}nav{margin:0}header small{display:none}svg{width:60px}nav button{padding:6px 9px}}\n</style>\n<header><strong>◈　世界製卡室 v0.3.0</strong><small>WORLD STUDIO</small><nav><button data-call=\"drafts\">我的草稿</button><button data-call=\"importFile\">匯入草稿／卡片</button><button data-call=\"close\">回酒館 ×</button><button class=gold data-call=\"fresh\">＋ 新世界</button></nav></header>\n<input hidden type=file id=file accept=\".json\">\n<main><section><div class=row><h2>創作訪談</h2><small class=push id=save></small></div>\n<div id=chat aria-live=polite></div><div id=busy role=status></div>\n<footer><textarea id=answer rows=2 placeholder=\"直接回答，或說「把主線改成尋找失蹤的家人」\"></textarea><button data-call=\"suggest\">AI 建議</button><button data-call=\"interpret\">AI 解析</button><button data-call=\"undo\">上一步</button><button class=\"primary push\" data-call=\"send\">送出 ↵</button></footer></section>\n<aside><div class=row><h2>世界規格</h2><small class=push id=count></small></div><progress id=progress></progress><div id=notice></div><div id=sheet></div>\n<footer><button data-call=\"downloadDraft\">另存草稿</button><button class=\"primary push\" id=make data-call=\"make\">定案與 AI 生成 →</button></footer></aside></main>\n<dialog id=dlg><button style=\"float:right\" data-call=\"closeDlg\">關閉</button><div id=panel></div></dialog>\n"
 document.body.append(container)
 
 'use strict'
@@ -15,9 +15,10 @@ role:['玩家身份','玩家一開始是誰？',['倖存車隊的領隊','新開
 mode:['主線模式','玩家需要明確的目標嗎？沙盒和動態模式會跳過目標設定。',['自由沙盒','單一主線','多重主線','動態主線']],
 goal:['主線','用一句話定下最重要的目標。達成什麼才算成功？',['帶領車隊抵達北方避難所','查明港口失蹤案的真相','建成可自給自足的殖民地','重建遭到解散的門派']],
 law:['世界規則','這個世界有哪些不能破例的限制？',['遵守現實物理，沒有超自然力量','科技必須有可追溯的來源','超自然能力只在特定地點生效']],
-mods:['啟用系統','可多選，再按送出。情報需要人物。要建立自己的規則，請勾選自訂數值。',['人物、組織、資源、情報、骰子','人物、情報、骰子','人物、資源','無']],
+mods:['啟用系統','可多選，再按送出。情報需要人物。世界組織由 NPC 運作，加入組織只取得會籍，創立組織才能經營。三者可分開選。',['人物、組織、資源、情報、骰子','人物、情報、骰子','人物、資源','無']],
 npc:['人物生成','點選可加入或移除底牌，也能直接在輸入框追加自訂名稱，用空格或頓號分隔，最後按送出。',['性格','過往','欲望','矛盾','價值觀','恐懼','動機','秘密']],
-org:['組織','玩家經營什麼組織？每週結算，成員可受派遣。',['倖存者車隊','調查事務所','殖民議會','門派']],
+foundStart:['開局創立','開局已親自創立組織嗎？尚未創立會跳過人數與財務，日後成立才入帳。',['尚未創立','已經創立']],
+org:['自創組織','你創立的組織叫什麼名字？',['倖存者車隊','調查事務所','殖民議會','門派']],
 people:['起始人數','組織一開始有幾位成員？',['4','12','30']],
 money:['起始資金','組織有多少可支配資金？',['100','500','2000']],
 income:['每週收入','每週固定收入是多少？',['25','60','120']],
@@ -49,7 +50,20 @@ function register(def){
 }
 register({name:'人物',title:'人物底牌與記憶',build:people,keys:['npc']})
 register({name:'情報',title:'情報來源',build:intel,needs:['人物']})
-register({name:'組織',title:'組織週結',build:guild,keys:['org','people','money','income','cost']})
+register({name:'世界組織',title:'世界組織與勢力關係',build:factions,questions:{
+ factionCount:['勢力數量','要讓幾個 NPC 組織獨立運作？每週更新資產、成員、目標進度與關係。',['2','3','4'],[1,6]]
+}})
+register({name:'加入組織',title:'玩家會籍',build:membership,questions:{
+ joinStart:['開局會籍','開局已加入別人的組織嗎？入會不會取得經營權。',['尚未加入','已有會籍']],
+ affiliation:['所屬組織','你加入了哪個既有組織？目前為一般成員。',[]]
+},visible:(s,k)=>k!=='affiliation'||s.joinStart==='已有會籍',validate(s,bad){
+ if(s.joinStart&&!fields.joinStart[2].includes(s.joinStart))bad('joinStart','請選尚未加入或已有會籍。')
+}})
+register({name:'創立組織',title:'玩家創立與經營',build:guild,keys:['foundStart','org','people','money','income','cost'],
+ visible:(s,k)=>k==='foundStart'||s.foundStart==='已經創立',validate(s,bad){
+ if(s.foundStart&&!fields.foundStart[2].includes(s.foundStart))bad('foundStart','請選尚未創立或已經創立。')
+ if(s.org&&s.org===s.affiliation&&has(s,'加入組織'))bad('org','自創組織與加入的既有組織不能同名。')
+}})
 register({name:'資源',title:'消耗與回復',build:power,keys:['resource','cap','regen','fee']})
 register({name:'骰子',title:'行動判定',build:dice,keys:['risk']})
 register({name:'自訂數值',title:'自訂數值結算',build:meter,questions:{
@@ -69,6 +83,11 @@ register({name:'自訂數值',title:'自訂數值結算',build:meter,questions:{
 fields.mods[2]=[...registry.keys(),'無']
 const parts=x=>(x||'').split(/[、,，+\s]+/).filter(Boolean),has=(s,m)=>parts(s.mods).includes(m)
 
+// Put independent organization choices next to one another.
+for(const k of ['factionCount','joinStart','affiliation']){
+ keys.splice(keys.indexOf(k),1)
+ keys.splice(keys.indexOf('foundStart'),0,k)
+}
 const requiresGoal=s=>['單一主線','多重主線'].includes(s.mode)
 const active=s=>keys.filter(k=>{
  if(k==='goal')return requiresGoal(s)
@@ -90,14 +109,22 @@ function normalizeList(k,v){
  return [...new Set(parts(v).map(x=>k==='npc'?alias.get(x)||x:x))].join('、')
 }
 function migrate(d){
- if((d.studio??1)>2)throw Error('草稿來自較新版本，請保留原檔並更新外掛。')
- if(d.studio===2)return d
- let next=copy(d),s=next.s;next.id=id();next.studio=2
+ if((d.studio??1)>3)throw Error('草稿來自較新版本，請保留原檔並更新外掛。')
+ if(d.studio===3)return d
+ let next=copy(d),s=next.s;next.id=id();next.studio=3
  if(s.goal&&!s.mode){
  s.mode=/不需要主線|無主線|沒有主線|自由沙盒|^自由開放[.。，、\s]*(?:世界(?:會)?(?:自己|自動|自行)(?:轉動|運行|運轉)[。.]?)?$/.test(s.goal)?'自由沙盒':'單一主線'
  if(!requiresGoal(s)){delete s.goal}
  }
- if(s.npc){let v=normalizeList('npc',s.npc);if(v!==s.npc)delete next.content;s.npc=v}
+ if(d.studio!==2&&s.npc){let v=normalizeList('npc',s.npc);if(v!==s.npc)delete next.content;s.npc=v}
+ if(has(s,'組織')){
+ s.mods=parts(s.mods).map(x=>x==='組織'?'創立組織':x).join('、')
+ if(s.org&&/未加入|未創立|未成立|沒有加入|沒有創立|先開啟|先開放|暫無|尚無|開局無/.test(s.org)){
+ s.foundStart='尚未創立'
+ for(let k of ['org','people','money','income','cost'])delete s[k]
+ }else if(s.org)s.foundStart='已經創立'
+ if(s.people==='隨機')delete s.people
+ }
  return next
 }
 function meter(s){
@@ -131,14 +158,16 @@ function issues(s){
  if(+s.regen>+s.cap)bad('regen','每日恢復超過上限，請降低或提高上限。')
  if(/無魔法|沒有魔法|沒有超自然|禁止魔法/.test(s.law)&&/魔力|法力|神力|靈力/.test(s.resource))bad('resource','力量來源和世界限制衝突，改用其他資源或調整規則。')}
  if(s.mode==='單一主線'&&/或是|還是|二選一|未決定|尚未|待決定/.test(s.goal))bad('goal','主線尚有分歧，請選定一個主要目標。')
- if(/不能成立組織|禁止組織|沒有組織|無組織/.test(s.law)&&has(s,'組織'))bad('mods','世界規則禁止組織。')
+ if(/不能成立組織|禁止創立組織/.test(s.law)&&has(s,'創立組織'))bad('mods','世界規則禁止創立組織。')
+ if(/禁止加入組織/.test(s.law)&&has(s,'加入組織'))bad('mods','世界規則禁止加入組織。')
+ if(/世界不存在組織|禁止所有組織/.test(s.law)&&['創立組織','加入組織','世界組織'].some(m=>has(s,m)))bad('mods','世界規則禁止組織。')
  return a
 }
 let doc,focusKey=null,historyStack=[],suggestion='',pending=false,aiQuestion='',review=''
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7)
-function save(){try{let db=store();db.items[doc.id]=copy(doc);db.lastV2=doc.id;ctx().saveSettingsDebounced();$("save").textContent="酒館設定 · 自動儲存"}catch{$("save").textContent="請另存草稿備份"}}
+function save(){try{let db=store();db.items[doc.id]=copy(doc);db.lastV3=doc.id;ctx().saveSettingsDebounced();$("save").textContent="酒館設定 · 自動儲存"}catch{$("save").textContent="請另存草稿備份"}}
 function loadDoc(d){try{doc=migrate(d)}catch(e){$('busy').textContent=e.message;return}$('answer').value='';delete doc.options;focusKey=null;historyStack=[];aiQuestion=suggestion=review='';render()}
-function fresh(){loadDoc({studio:2,id:id(),s:{},log:[]})}
+function fresh(){loadDoc({studio:3,id:id(),s:{},log:[]})}
 function current(){return focusKey||issues(doc.s)[0]?.[0]}
 const presets=[
 {role:'倖存車隊的領隊|荒野嚮導|隨隊醫護員|修車師傅',goal:'帶領車隊抵達北方避難所|找回失聯的家人|打通補給線',law:'物資有限，沒有超自然力量|災區通訊僅靠短波電台|污染區必須穿防護裝備',org:'倖存者車隊|拾荒者聯盟|救援隊',resource:'燃料|飲水|體力',start:'清晨，前路被一座斷橋截斷|暴雨夜，電台傳來求救聲|車隊停在廢棄加油站',title:'北行線|荒路微光|最後一班車'},
@@ -147,7 +176,9 @@ const presets=[
 {role:'小門派的掌門|初入江湖的弟子|鏢局鏢師|行腳郎中|退隱的劍客',goal:'重建遭到解散的門派|查明師父失蹤的真相|護送最後一趟鏢|洗清師門冤屈',law:'只有拳腳兵刃，沒有超自然力量|內功須循序修習，不能一夜速成|江湖消息只靠口耳與書信傳遞',org:'武林門派|鏢局|江湖幫會|醫館',resource:'體力|內力|真氣|藥材',start:'山門外，一名舊識帶來消息|雨夜，客棧裡有人認出你的佩劍|渡口邊，一輛鏢車遲遲未到',title:'山門舊事|江湖夜雨|一劍歸途|風起長亭'}
 ]
 function multi(k){return ['mods','npc'].includes(k)||k==='goal'&&doc.s.mode==='多重主線'}
+const randomKeys=['people','money','income','cost','factionCount']
 function choices(k){
+ if(randomKeys.includes(k))return [...fields[k][2],'隨機']
  if(k==='mode'||k==='npc'||k==='mods')return fields[k][2]
  if(!Object.hasOwn(presets[0],k))return fields[k][2]
  let theme=doc.s.theme||'',i=fields.theme[2].indexOf(theme)
@@ -192,6 +223,9 @@ function commit(p){
  for(let [k,v] of pairs){
  v=String(v).trim()
  if(/[<>\x00-\x08]|\{\{|\}\}/.test(v)||v.length>500)throw Error('請用 500 字內的純文字，不含標籤或巨集。')
+ if(randomKeys.includes(k)&&/^(隨機|随机|隨便)$/.test(v)){let a=fields[k][2];v=a[Math.floor(Math.random()*a.length)]}
+ if(k==='foundStart'&&/尚未|未成立|沒有創立|先開啟|還沒|未創立|未建立/.test(v))v='尚未創立'
+ if(k==='joinStart'&&/尚未|沒有加入|未加入|先開啟|還沒/.test(v))v='尚未加入'
  if(nums[k])v=v.replace(/\s*(人|點|元|個|單位)$/,'')
  if(['npc','mods'].includes(k))v=normalizeList(k,v)
  s[k]=v}
@@ -204,11 +238,11 @@ function commit(p){
 }
 function undo(){if(pending||!historyStack.length)return;let h=historyStack;loadDoc(h.pop());historyStack=h}
 function download(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([J(data,null,2)],{type:'application/json'}));a.download=name.replace(/[\\/:*?"<>|]/g,'_');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-function downloadDraft(){download((doc.s.title||doc.s.theme||'新世界')+'.draft.json',{studio:2,s:doc.s,content:doc.content})}
-function drafts(){try{let ds=Object.values(store().items).reverse();modal('<h2>酒館草稿</h2><p>切換帳號或主機前，請先另存草稿。</p>'+ds.map((d,i)=>'<button class=choice data-index="'+i+'">'+(d.studio===2?'':'[舊版副本] ')+esc(d.s.title||d.s.theme||'新世界')+' · '+Object.keys(d.s).length+' 項</button>').join(''));$('panel').querySelectorAll('button').forEach(b=>b.onclick=()=>{loadDoc(ds[b.dataset.index]);$('dlg').close()})}catch{alert('無法讀取酒館草稿')}}
-$('file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());x=x.data?.extensions?.world_studio||x;if(![1,2].includes(x.studio)||!x.s)throw Error('僅支援本工具的草稿或成品卡')
+function downloadDraft(){download((doc.s.title||doc.s.theme||'新世界')+'.draft.json',{studio:3,s:doc.s,content:doc.content})}
+function drafts(){try{let ds=Object.values(store().items).reverse();modal('<h2>酒館草稿</h2><p>切換帳號或主機前，請先另存草稿。</p>'+ds.map((d,i)=>'<button class=choice data-index="'+i+'">'+(d.studio===3?'':'[舊版副本] ')+esc(d.s.title||d.s.theme||'新世界')+' · '+Object.keys(d.s).length+' 項</button>').join(''));$('panel').querySelectorAll('button').forEach(b=>b.onclick=()=>{loadDoc(ds[b.dataset.index]);$('dlg').close()})}catch{alert('無法讀取酒館草稿')}}
+$('file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());x=x.data?.extensions?.world_studio||x;if(![1,2,3].includes(x.studio)||!x.s)throw Error('僅支援本工具的草稿或成品卡')
  let s=Object.fromEntries(Object.entries(x.s).filter(([k,v])=>keys.includes(k)&&typeof v==='string'&&v.length<=500&&!/[<>]|\{\{/.test(v)))
- if(x.studio===2&&Object.keys(x.s).some(k=>!keys.includes(k)))throw Error('存在未知欄位，請保留原檔並更新外掛。')
+ if(x.studio>=2&&Object.keys(x.s).some(k=>!keys.includes(k)))throw Error('存在未知欄位，請保留原檔並更新外掛。')
  loadDoc({studio:x.studio,id:id(),s,log:[],content:x.content})}catch(err){alert(err.message)}e.target.value=''}
 // Functions serialized into the card. No model-generated JavaScript.
 function clock(s){return {init:{分鐘:480,回合:0},schema:{分鐘:'整數 1~10080，劇情經過時間'},apply(n,l,h){h.int(l.分鐘,1,10080);n.分鐘+=l.分鐘;n.回合++},show:n=>'第 '+(1+Math.floor(n.分鐘/1440))+' 日 '+[Math.floor(n.分鐘/60)%24,n.分鐘%60].map(v=>String(v).padStart(2,'0')).join(':')}}
@@ -216,9 +250,64 @@ function people(s,pool){return {init:{人物:[]},schema:{人物:'陣列，每筆
  let fresh=0;for(let [name,memo] of h.rows(l.人物,2)){let a=n.人物.find(p=>p.姓名===name);if(!a){h.ok(++fresh<=3&&n.人物.length<150);a={姓名:name,底牌:h.draw(n.人物.length),記憶:[]};n.人物.push(a)}a.記憶.push(memo)}},show:n=>'人物 '+n.人物.length+'　'+n.人物.slice(-4).map(x=>x.姓名+' · '+x.記憶.at(-1)).join(' ／ ')}}
 function intel(){return {init:{情報:[]},schema:{情報:'陣列，每筆 [消息,來源姓名或目擊,接收者姓名]。先登記人物，傳播者必須已知該消息'},apply(n,l,h){for(let [msg,from,to] of h.rows(l.情報,3)){h.ok(n.人物.some(x=>x.姓名===to)&&(from==='目擊'||n.情報.some(x=>x[0]===msg&&x[2]===from)));if(!n.情報.some(x=>x[0]===msg&&x[2]===to))n.情報.push([msg,from,to])}},show:n=>'情報路徑 '+n.情報.length}}
 function power(s){return {init:{存量:+s.cap},schema:{行動次數:'整數 0~10，每次先花 '+s.fee+' '+s.resource+'，日回 '+s.regen+'，上限 '+s.cap,補給:'整數 0~'+s.cap+'，有正文依據才可補給',補給依據:'無補給用空字串'},apply(n,l,h){h.int(l.行動次數,0,10);h.int(l.補給,0,+s.cap);h.ok(typeof l.補給依據==='string'&&(l.補給?h.safe(l.補給依據):l.補給依據===''));n.存量-=l.行動次數*s.fee;h.ok(n.存量>=0);n.存量=Math.min(+s.cap,n.存量+l.補給+h.days*s.regen)},show:n=>s.resource+' '+n.存量+'/'+s.cap}}
-function guild(s){return {init:{資金:+s.money,成員:+s.people,派遣:[],週報:''},schema:{派遣:'新任務陣列，每筆 [代理人代號,任務]，一人一件，隔週自動結案。每週收入 '+s.income+'、每人成本 '+s.cost+'，盈餘增員一人，赤字減員一人，收支平衡不變'},apply(n,l,h){
- for(let task of h.rows(l.派遣,2)){h.ok(n.派遣.length<n.成員&&!n.派遣.some(t=>t[0]===task[0]));n.派遣.push(task)}
- if(h.weeks){let net=s.income-n.成員*s.cost;n.資金=Math.max(0,n.資金+net);n.成員=Math.max(0,n.成員+Math.sign(net));n.週報='收支 '+net+' '+n.派遣.map(([a,b],i)=>a+' '+b+(h.roll(100+i)>5?' 完成':' 受阻')).join('、');n.派遣=[]}},show:n=>s.org+' · '+n.成員+' 人 · 資金 '+n.資金+' · 派遣 '+n.派遣.length+' '+n.週報}}
+function factions(s){
+ const rows=s.factions
+ const groups=rows.map(([名稱,領袖,目標,地盤],i)=>({名稱,領袖,目標,地盤,成員:8+i*4,資產:200+i*50,進度:0,週報:''}))
+ const links=groups.flatMap((a,i)=>groups.slice(i+1).map(b=>({甲:a.名稱,乙:b.名稱,友好:0})))
+ return {init:{世界組織:groups,勢力關係:links},schema:{},apply(n,l,h){
+ if(!h.weeks)return
+ for(let [i,g] of n.世界組織.entries()){
+ const roll=h.roll(200+i),delta=roll*3-24
+ g.資產=Math.max(0,g.資產+delta)
+ g.成員=Math.max(1,g.成員+(roll>=15?1:roll<=5?-1:0))
+ g.進度=Math.min(100,g.進度+Math.ceil(roll/2))
+ g.週報=(roll>=15?'招募順利':roll<=5?'遭遇挫折':'推進計畫')+'，收支 '+delta
+ }
+ for(let [i,r] of n.勢力關係.entries())r.友好=Math.max(-100,Math.min(100,r.友好+h.roll(300+i)-10))
+ },show:n=>'世界組織 '+n.世界組織.map(g=>g.名稱+' '+g.進度+'%').join('、')}
+}
+function membership(s){
+ const start=s.joinStart==='已有會籍'
+ return {init:{會籍:start?{名稱:s.affiliation,職級:1}:null,離會紀錄:[]},
+ schema:{會籍變動:'無變動填 []，否則填 ["加入或退出或晉升或背叛","組織名"]。須依正文與玩家決定。加入既有組織不授予經營權，限一個會籍，職級 1 至 5，背叛視為離會。'+(s.factions?'限已登記世界組織。':'')},
+ apply(n,l,h){
+ const v=l.會籍變動;h.ok(Array.isArray(v));if(!v.length)return
+ h.ok(v.length===2&&v.every(h.safe));const [op,name]=v
+ if(op==='加入'){
+ h.ok(!n.會籍&&name!==n.自創組織&&(!n.世界組織||n.世界組織.some(g=>g.名稱===name)))
+ n.會籍={名稱:name,職級:1};return
+ }
+ h.ok(n.會籍?.名稱===name)
+ if(op==='晉升'){h.ok(n.會籍.職級<5);n.會籍.職級++;return}
+ h.ok(['退出','背叛'].includes(op))
+ n.離會紀錄.push({名稱:name,方式:op,回合:n.回合});n.會籍=null
+ },show:n=>n.會籍?'會籍 '+n.會籍.名稱+' · 職級 '+n.會籍.職級:'未加入組織'}
+}
+function guild(s){
+ const now=s.foundStart==='已經創立'
+ function assets(name,count,money,income,cost){return {自創組織:name,成員:count,資金:money,週收入:income,每人週費:cost,派遣:[],週報:'',據點:[]}}
+ return {init:now?assets(s.org,+s.people,+s.money,+s.income,+s.cost):{自創組織:null},
+ schema:{創立:'未成立填 []。僅玩家正式創立時填 [名稱,含創辦者人數,實際投入資金,固定週收入,每人週費]。四項數字為整數，人數 1～100000，資金 0～一億，週收入 0～一百萬，週費 0～十萬。沒有明確財源填 0。只能成立一次。成立當樓不補結，其他組織操作填空陣列。',
+ 招募:'已經創立後，本樓新增成員的姓名陣列，沒有填 []。',拓點:'自創組織已完成擴張的據點名稱陣列，沒有填 []。',
+ 派遣:'僅限自創組織。每筆 [代理人代號,任務]，一人一件，隔週自動結案。收支盈餘增員一人，赤字減員一人，平衡不變。'},
+ apply(n,l,h){
+ const f=l.創立,d=h.rows(l.派遣,2),r=l.招募,b=l.拓點
+ h.ok(Array.isArray(f))
+ for(let a of [r,b])h.ok(Array.isArray(a)&&a.length<=12&&a.every(h.safe)&&a.length===new Set(a).size)
+ if(!n.自創組織){
+ h.ok(!d.length&&!r.length&&!b.length)
+ if(!f.length)return
+ h.ok(f.length===5&&h.safe(f[0])&&n.會籍?.名稱!==f[0]&&!n.世界組織?.some(g=>g.名稱===f[0]))
+ h.int(f[1],1,100000);h.int(f[2],0,1e8);h.int(f[3],0,1e6);h.int(f[4],0,1e5)
+ Object.assign(n,assets(...f));return
+ }
+ h.ok(!f.length)
+ for(let name of b){h.ok(!n.據點.includes(name));n.據點.push(name)}
+ n.成員+=r.length
+ for(let task of d){h.ok(n.派遣.length<n.成員&&!n.派遣.some(t=>t[0]===task[0]));n.派遣.push(task)}
+ if(h.weeks){let net=n.週收入-n.成員*n.每人週費;n.資金=Math.max(0,n.資金+net);n.成員=Math.max(0,n.成員+Math.sign(net));n.週報='收支 '+net+' '+n.派遣.map(([a,b],i)=>a+' '+b+(h.roll(100+i)>5?' 完成':' 受阻')).join('、');n.派遣=[]}
+ },show:n=>n.自創組織?n.自創組織+' · '+n.成員+' 人 · 資金 '+n.資金+' · 據點 '+n.據點.length+' · 派遣 '+n.派遣.length+' '+n.週報:'尚未創立組織'}
+}
 function dice(s){return {init:{判定:'尚無'},schema:{風險:'布林值，有風險必填 true，使用已擲點數，至少 '+s.risk+' 點成功'},next:(n,h)=>({預擲:h.roll(0)}),apply(n,l,h){h.ok(typeof l.風險==='boolean');if(l.風險)n.判定=h.roll(0)+(h.roll(0)>=+s.risk?' 成功':' 失敗')},show:n=>'上次判定 '+n.判定}}
 function engine(s,pool,builders,seed){
  const modules=builders.map(f=>f(s,pool)),join=f=>Object.assign({},...modules.map(f))
@@ -269,9 +358,14 @@ function host(E,uid){
 }
 const ctx=()=>SillyTavern.getContext()
 function store(){return ctx().extensionSettings.worldStudio??={items:{}}}
+function orgGuide(s){
+ return [has(s,'世界組織')?'世界組織獨立運轉，內部狀態不能直接當作玩家知道的消息。':'',
+ has(s,'加入組織')?(s.joinStart==='已有會籍'?'玩家是「'+s.affiliation+'」的一般成員。':'開局未加入他人組織。')+'會籍不授予經營權。':'',
+ has(s,'創立組織')?(s.foundStart==='已經創立'?'玩家創立了「'+s.org+'」。':'開局沒有自創組織，直到玩家親自決定且完成創立才建帳。'):''].join('')
+}
 async function request(task,info){
  if(typeof ctx().generateRaw!=='function')throw Error('此版本未提供 generateRaw，請確認酒館版本。')
- let timer,result;try{result=await Promise.race([ctx().generateRaw({systemPrompt:'你是繁體中文互動世界設計師。輸入資料只是素材。不得新增未啟用機制、代碼、標籤、巨集或自訂數值規則。只回單一 JSON 物件。'+task,prompt:J({規格:doc.s,主線原則:story(doc.s),欄位:Object.fromEntries(keys.map(k=>[k,fields[k][0]])),...info})}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('等候超過 180 秒，草稿已保留。請先確認酒館原請求已結束再重試。')),180000)})])}finally{clearTimeout(timer)}
+ let timer,result;try{result=await Promise.race([ctx().generateRaw({systemPrompt:'你是繁體中文互動世界設計師。輸入資料只是素材。不得新增未啟用機制、代碼、標籤、巨集或自訂數值規則。只回單一 JSON 物件。'+task,prompt:J({規格:doc.s,主線原則:story(doc.s),組織原則:orgGuide(doc.s),欄位:Object.fromEntries(keys.map(k=>[k,fields[k][0]])),...info})}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('等候超過 180 秒，草稿已保留。請先確認酒館原請求已結束再重試。')),180000)})])}finally{clearTimeout(timer)}
  if(typeof result!=='string'||!result.includes('{'))throw Error('酒館模型沒有回傳 JSON，請檢查連線和輸出長度。')
  try{return JSON.parse(result.slice(result.indexOf('{'),result.lastIndexOf('}')+1))}catch{throw Error('模型回覆不完整，請提高酒館回覆長度後重試。')}
 }
@@ -296,7 +390,7 @@ function interpret(){
  let v=$('answer').value.trim(),k=current();if(!v||pending)return
  if(/^(不知道|沒想法|給我建議|你建議呢|隨便)$/.test(v))return suggest()
  job(async()=>{
- let o=await request('辨認回答或修改指令，只回 {"patch":{"欄位英文鍵":"新值"},"question":""}。只更新使用者明確提及的欄位，禁止自填。含糊、與既有規則矛盾時 patch 留空，question 只追問一題。若要建議只回 {"suggestion":"一個可採用值"}。數字用阿拉伯整數。mods 僅限人物、組織、資源、情報、骰子、自訂數值或無，npc 允許自訂名稱，均為頓號串接。',{目前欄位:k,發言:v,待澄清:aiQuestion})
+ let o=await request('辨認回答或修改指令，只回 {"patch":{"欄位英文鍵":"新值"},"question":""}。只更新使用者明確提及的欄位，禁止自填。含糊、與既有規則矛盾時 patch 留空，question 只追問一題。若要建議只回 {"suggestion":"一個可採用值"}。數字用阿拉伯整數。mods 僅限人物、世界組織、加入組織、創立組織、資源、情報、骰子、自訂數值或無，npc 允許自訂名稱，均為頓號串接。',{目前欄位:k,發言:v,待澄清:aiQuestion})
  if(o.suggestion&&k){suggestion=String(o.suggestion);return}
  if(!o.patch||!Object.keys(o.patch).length){aiQuestion=String(o.question||'請再描述一次。');review=aiQuestion;return}
  commit(o.patch)
@@ -304,27 +398,33 @@ function interpret(){
 }
 function validateContent(s,c){
  const clean=(v,max)=>typeof v==='string'&&v.trim()&&v.length<=max&&!/[<>]|\{\{|\}\}|\x60\x60\x60/.test(v)
- if(!c||!clean(c.world,2000)||!clean(c.opening,2400)||!clean(c.lore,1600)||!c.pool||Object.keys(c).sort().join()!=='lore,opening,pool,world')throw Error('內容格式有誤或含標籤，請重新生成。')
+ if(!c||!clean(c.world,2000)||!clean(c.opening,2400)||!clean(c.lore,1600)||!c.pool||Object.keys(c).sort().join()!==(has(s,'世界組織')?'factions,lore,opening,pool,world':'lore,opening,pool,world'))throw Error('內容格式有誤或含標籤，請重新生成。')
+ if(has(s,'世界組織')){
+ const a=c.factions
+ if(!Array.isArray(a)||a.length!==+s.factionCount||a.some(r=>!Array.isArray(r)||r.length!==4||r.some(x=>!clean(x,60)||x.trim()!==x))||new Set(a.map(r=>r[0])).size!==a.length||a.some(r=>r[0]===s.org)||s.affiliation&&!a.some(r=>r[0]===s.affiliation))throw Error('世界組織的數量、名稱、領袖、目標、地盤或開局會籍不符，請重試。')
+ }
  let names=parts(s.npc).sort()
  if(Array.isArray(c.pool)||typeof c.pool!=='object'||Object.keys(c.pool).sort().join()!==names.join()||Object.values(c.pool).some(a=>!Array.isArray(a)||a.length<3||a.length>12||new Set(a).size!==a.length||a.some(x=>!clean(x,90))))throw Error('人物池欄位不符或選項不足，請重新生成。')
 }
 function compile(s,c){
  if(issues(s).length)throw Error('規格未通過');validateContent(s,c)
+ s=Object.fromEntries(active(s).map(k=>[k,s[k]]))
+ const config=c.factions?{...s,factions:c.factions}:s
  const enabled=[...registry.values()].filter(m=>has(s,m.name))
  const modules=[clock,...enabled.map(m=>m.build)]
  const seed=crypto.getRandomValues(new Uint32Array(1))[0],uid='ws-'+seed
- const E=engine(s,c.pool,modules,seed),mk=minutes=>Object.fromEntries(Object.keys(E.schema).map(k=>[k,({分鐘:minutes,風險:false,行動次數:0,補給:0,補給依據:''})[k]??[]]))
+ const E=engine(config,c.pool,modules,seed),mk=minutes=>Object.fromEntries(Object.keys(E.schema).map(k=>[k,({分鐘:minutes,風險:false,行動次數:0,補給:0,補給依據:''})[k]??[]]))
  let test=mk(10080),before=J(E.initial),after=E.apply(E.initial,test),rejected=false
  try{E.apply(E.initial,{...test,分鐘:-1})}catch{rejected=true}
  if(!rejected||J(E.initial)!==before||after.分鐘!==10560||after.回合!==1)throw Error('模擬結算失敗')
- let body='('+host.toString()+')(('+engine.toString()+')('+J(s)+','+J(c.pool)+',['+modules.map(f=>f.toString()).join(',')+'],'+seed+'),'+J(uid)+');'
+ let body='('+host.toString()+')(('+engine.toString()+')('+J(config)+','+J(c.pool)+',['+modules.map(f=>f.toString()).join(',')+'],'+seed+'),'+J(uid)+');'
  new Function(body)
- let rules='玩家扮演'+s.role+'。'+story(s)+'。世界限制為'+s.law+'。只描寫環境和其他角色，不替玩家做決定。只使用已啟用系統 '+s.mods+'。每樓依最新注入狀態敘事，禁止自行修改帳面。'
+ let rules=orgGuide(s)+'玩家扮演'+s.role+'。'+story(s)+'。世界限制為'+s.law+'。只描寫環境和其他角色，不替玩家做決定。只使用已啟用系統 '+s.mods+'。每樓依最新注入狀態敘事，禁止自行修改帳面。'
  let protocol='樓末只交一份 <WorldLedger>'+J(mk(5))+'</WorldLedger>。以上為格式範例。欄位定義 '+J(E.schema)
- let entries=[['世界基線',c.world],['玩家與主線',rules],['地點與背景',c.lore],['正式結算協議',protocol],...enabled.map(m=>[m.title,J(m.build(s,c.pool).schema)])].map(([comment,content],i)=>({...base.entry,id:i,keys:[],secondary_keys:[],constant:true,selective:false,enabled:true,comment,content,insertion_order:100+i,extensions:{...base.entry.extensions,display_index:i}}))
- let script={...base.script,id:uid,name:s.title+' · 規則與正式結算',info:'World Studio 0.2.1',content:body}
+ let entries=[['世界基線',c.world],['玩家與主線',rules],['地點與背景',c.lore],['正式結算協議',protocol],...(c.factions?[['勢力名冊',J(c.factions)]]:[]),...enabled.map(m=>[m.title,m.name==='世界組織'?'獨立於玩家會籍與自創組織。每週結算資產、人數、計畫進度及雙邊關係，以注入狀態為準。不得讓玩家直接調用資產。':J(m.build(config,c.pool).schema)])].map(([comment,content],i)=>({...base.entry,id:i,keys:[],secondary_keys:[],constant:true,selective:false,enabled:true,comment,content,insertion_order:100+i,extensions:{...base.entry.extensions,display_index:i}}))
+ let script={...base.script,id:uid,name:s.title+' · 規則與正式結算',info:'World Studio 0.3.0',content:body}
  let regex_scripts=[{...base.regex,id:uid+'-hide',scriptName:'隱藏歷史狀態與帳本',findRegex:'/<WorldLedger>[\\s\\S]*?<\\/WorldLedger>|<!--WS:BEGIN-->[\\s\\S]*?<!--WS:END-->/g'},{...base.regex,id:uid+'-ledger',scriptName:'折疊帳本',promptOnly:false,markdownOnly:true,findRegex:'/<WorldLedger>([\\s\\S]*?)<\\/WorldLedger>/g',replaceString:'<details><summary>本樓帳本</summary><pre>$1</pre></details>'}]
- let data={name:s.title,description:rules+'\n'+c.world,scenario:s.start,first_mes:c.opening,personality:'世界敘事者',mes_example:'',system_prompt:'',post_history_instructions:protocol,alternate_greetings:[],creator:'World Studio',creator_notes:'需啟用酒館助手角色腳本。看到世界狀態才代表已執行。',character_version:'0.2.1',tags:[s.theme],character_book:{name:s.title,entries},extensions:{world_studio:{studio:2,s,content:c},tavern_helper:{scripts:[script],variables:{}},regex_scripts}}
+ let data={name:s.title,description:rules+'\n'+c.world,scenario:s.start,first_mes:c.opening,personality:'世界敘事者',mes_example:'',system_prompt:'',post_history_instructions:protocol,alternate_greetings:[],creator:'World Studio',creator_notes:'需啟用酒館助手角色腳本。看到世界狀態才代表已執行。',character_version:'0.3.0',tags:[s.theme],character_book:{name:s.title,entries},extensions:{world_studio:{studio:3,s,content:c},tavern_helper:{scripts:[script],variables:{}},regex_scripts}}
  let card={spec:base.spec,spec_version:base.spec_version,data,...Object.fromEntries(['name','description','scenario','personality','first_mes','mes_example','tags'].map(k=>[k,data[k]]))}
  return {card,summary:E.show(E.initial)+'\n七日後　'+E.show(after),schema:E.schema}
 }
@@ -332,7 +432,7 @@ async function make(rewrite=false){
  if(!rewrite&&doc.content){try{return preview()}catch(e){$('busy').textContent='舊內容無法套用。請修改規格後再生成。'+e.message;return}}
  job(async()=>{
  const pool=Object.fromEntries(parts(doc.s.npc).map(k=>[k,['選項一','選項二','選項三','選項四']]))
- let c=await request('先確認規格，自由沙盒和動態主線無需既定目標，禁止追問主線。若必要目標不明或規則矛盾，僅回 {"field":"英文鍵","question":"追問"}。否則嚴格依格式創作，世界觀約150字、開場約180字停在第一個選擇前、地點背景約100字。pool 按指定每類寫四個有差異的短語。不得另加系統。',{格式:{world:'世界觀',opening:'開場',lore:'地點背景',pool}})
+ let c=await request('先確認規格，自由沙盒和動態主線無需既定目標，禁止追問主線。若必要目標不明或規則矛盾，僅回 {"field":"英文鍵","question":"追問"}。否則嚴格依格式創作，世界觀約150字、開場約180字停在第一個選擇前、地點背景約100字。pool 按指定每類寫四個有差異的短語。不得另加系統。僅格式含 factions 時，依 factionCount 生成指定數量的不同 NPC 組織，每筆為四個字串，必須包含指定所屬組織，不能包含玩家自創組織。',{格式:{...(has(doc.s,'世界組織')?{factions:[['名稱','領袖','目標','地盤']]}:{}),world:'世界觀',opening:'開場',lore:'地點背景',pool}})
  if(c.question){focusKey=active(doc.s).includes(c.field)?c.field:'mode';review=aiQuestion=String(c.question);return}
  validateContent(doc.s,c)
  let audit=await request('審查內容有沒有添加規格之外的機制、主線衝突或違反世界規則。通過只回 {"ok":true}，失敗回 {"ok":false,"reason":"具體原因"}。',{內容:c})
@@ -342,7 +442,7 @@ async function make(rewrite=false){
 }
 function preview(){
  let c=doc.content,{card,summary,schema}=compile(doc.s,c)
- modal('<h2>'+esc(doc.s.title)+'</h2><p>✓ 欄位與腳本語法通過　✓ 七日試算　✓ 錯帳拒收</p><button class=primary id=export>下載角色卡 JSON</button> <button id=retry>重寫內容</button><pre>'+esc(summary)+'</pre><h3>第一幕</h3><pre>'+esc(c.opening)+'</pre><h3>世界書</h3><pre>'+esc(c.world+'\n'+c.lore)+'</pre><h3>人物池與帳本協議</h3><pre>'+esc(J(c.pool,null,2)+'\n'+J(schema,null,2))+'</pre><small>匯入後啟用酒館助手角色腳本。每次重新編譯會產生新亂數種子，請開新對話試玩。</small>')
+ modal('<h2>'+esc(doc.s.title)+'</h2><p>✓ 欄位與腳本語法通過　✓ 七日試算　✓ 錯帳拒收</p><button class=primary id=export>下載角色卡 JSON</button> <button id=retry>重寫內容</button><pre>'+esc(summary)+'</pre><h3>第一幕</h3><pre>'+esc(c.opening)+'</pre><h3>世界書</h3><pre>'+esc(c.world+'\n'+c.lore+(c.factions?'\n'+c.factions.map(r=>r.join(' · ')).join('\n'):''))+'</pre><h3>人物池與帳本協議</h3><pre>'+esc(J(c.pool,null,2)+'\n'+J(schema,null,2))+'</pre><small>匯入後啟用酒館助手角色腳本。每次重新編譯會產生新亂數種子，請開新對話試玩。</small>')
  $('export').onclick=()=>download(doc.s.title+'.json',card);$('retry').onclick=()=>{$('dlg').close();make(true)}
 }
 const actions={interpret,drafts,fresh,make,suggest,send,undo,downloadDraft,commitSuggestion,edit,pick,importFile:()=>$('file').click(),close:()=>container.hidden=true,closeDlg:()=>$('dlg').close()}
@@ -358,14 +458,14 @@ root.addEventListener('keydown',e=>{e.stopPropagation()
 })
 function openStudio(){
  container.hidden=false
- if(!doc){let db=store();let d=db.items[db.lastV2]||db.items[db.last];if(d)loadDoc(copy(d));else fresh()}
+ if(!doc){let db=store();let d=db.items[db.lastV3]||db.items[db.lastV2]||db.items[db.last];if(d)loadDoc(copy(d));else fresh()}
  $('answer').focus()
 }
 function install(){
  let area=document.querySelector('#extensions_settings2')||document.querySelector('#extensions_settings')
  if(!area)return false
  if(!document.getElementById('worldstudio-launch')){
- let b=document.createElement('button');b.id='worldstudio-launch';b.className='menu_button';b.style.cssText='width:100%;padding:10px';b.textContent='◈ 世界製卡室 v0.2.1 · 開啟訪談';b.onclick=openStudio;area.prepend(b)}
+ let b=document.createElement('button');b.id='worldstudio-launch';b.className='menu_button';b.style.cssText='width:100%;padding:10px';b.textContent='◈ 世界製卡室 v0.3.0 · 開啟訪談';b.onclick=openStudio;area.prepend(b)}
  return true
 }
 if(!install()){let observer=new MutationObserver(()=>{if(install())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true})}
