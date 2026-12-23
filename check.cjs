@@ -48,6 +48,12 @@ console.log((()=>{const {compile,engine,clock,people,guild,power,dice,intel,issu
  return total})())
 const {migrate,active,register,meter,issues,compile,engine,clock,people,normalizeList,loadDoc,send,current}=testAPI
 let legacy={id:'old',log:[],s:{theme:'古代武俠',role:'旅行者',goal:'不需要主線 世界自動運行',law:'遵循世界規則',mods:'人物、情報、骰子',npc:'過去 跟欲望'}}
+let sampleDraft={...legacy,s:{...legacy.s,goal:'自由開放，世界自動運轉',mods:'人物、組織、資源、情報、骰子',npc:'性格 過往 動機 欲望'}}
+loadDoc(migrate(sampleDraft))
+assert.equal(testAPI.get().s.npc,'性格、過往、動機、欲望')
+testAPI.edit('npc');nodes.answer.value='性格 過往 動機 欲望';send()
+assert.equal(current(),'org');assert.equal(testAPI.get().s.mode,'自由沙盒');assert.equal(calls,2)
+console.log('NPC accepted, next:',current(),'mode:',testAPI.get().s.mode)
 let updated=migrate(legacy)
 assert.notEqual(updated.id,'old');assert.equal(legacy.s.npc,'過去 跟欲望')
 assert.equal(updated.s.mode,'自由沙盒');assert.equal(updated.s.npc,'過往、欲望')
