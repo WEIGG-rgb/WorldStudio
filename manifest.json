@@ -1,0 +1,11 @@
+{
+  "display_name": "世界製卡室 · World Studio",
+  "loading_order": 99,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "World Studio",
+  "version": "0.2.0",
+  "auto_update": true,
+  "homePage": "https://github.com/WEIGG-rgb/WorldStudio"
+}
