@@ -28,7 +28,7 @@ let messages=[{role:'assistant',message_id:0,message:card.first_mes}],events={},
 Object.assign(global,{getLastMessageId:()=>messages.length-1,getChatMessages:()=>messages,injectPrompts:arr=>{injection=arr[0].content;return {uninject(){}}},setChatMessages:edits=>edits.forEach(m=>Object.assign(messages[m.message_id],m)),tavern_events:{MESSAGE_EDITED:'edit'},eventOn:(k,v)=>events[k]=v})
 new Function(card.data.extensions.tavern_helper.scripts[0].content)()
 await tick();assert(injection.includes('預擲'))
-let l={分鐘:10080,人物:[],情報:[],行動次數:1,補給:0,補給依據:'',創立:[],招募:[],拓點:[],派遣:[],風險:true}
+let l={分鐘:10080,人物:[],情報:[],消耗紀錄:['駕駛車輛'],補給:0,補給依據:'',創立:[],招募:[],拓點:[],派遣:[],風險:true}
 messages.push({role:'assistant',message_id:1,message:'正文\n<WorldLedger>'+JSON.stringify(l)+'</WorldLedger>'})
 events.edit();await new Promise(r=>setTimeout(r,170));assert(messages[1].message.includes('資金 113'))
 let previous=messages[1].message;events.edit();await new Promise(r=>setTimeout(r,170));assert.equal(messages[1].message,previous)
@@ -41,10 +41,10 @@ console.log((()=>{const {compile,engine,clock,people,guild,power,dice,intel,issu
  if(!mods.includes('人物')){delete spec.npc;c.pool={};if(mods.includes('情報')){if(!issues(spec).length)throw Error('dependency');continue}}
  compile(spec,c);total++}
  let E=engine(s,content.pool,[clock,people,intel,power,guild,dice],987)
- let l={分鐘:10080,人物:[['甲','看見水源'],['乙','聽說水源']],情報:[['水源','目擊','甲'],['水源','甲','乙']],行動次數:1,補給:0,補給依據:'',創立:[],招募:[],拓點:[],派遣:[['甲','調查']],風險:true}
+ let l={分鐘:10080,人物:[['甲','看見水源'],['乙','聽說水源']],情報:[['水源','目擊','甲'],['水源','甲','乙']],消耗紀錄:['駕駛車輛'],補給:0,補給依據:'',創立:[],招募:[],拓點:[],派遣:[['甲','調查']],風險:true}
  let n=E.apply(E.initial,l)
  if(n.資金!==113||n.成員!==5||n.存量!==18||n.情報.length!==2||JSON.stringify(n)!==JSON.stringify(E.apply(E.initial,l)))throw Error('bad sim')
- for(let delta of [{情報:[['水源','乙','甲']]},{額外:1},{行動次數:20},{分鐘:0},{人物:'bad'}]){let ok=false;try{E.apply(E.initial,{...l,...delta})}catch{ok=true}if(!ok)throw Error('rejection')}
+ for(let delta of [{情報:[['水源','乙','甲']]},{額外:1},{消耗紀錄:['跑步']},{分鐘:0},{人物:'bad'}]){let ok=false;try{E.apply(E.initial,{...l,...delta})}catch{ok=true}if(!ok)throw Error('rejection')}
  return total})())
 const {migrate,active,register,meter,issues,compile,engine,clock,people,normalizeList,loadDoc,send,current}=testAPI
 let legacy={id:'old',log:[],s:{theme:'古代武俠',role:'旅行者',goal:'不需要主線 世界自動運行',law:'遵循世界規則',mods:'人物、情報、骰子',npc:'過去 跟欲望'}}
@@ -148,5 +148,28 @@ messages=[{role:'assistant',message_id:0,message:orgcard.first_mes},{role:'assis
 new Function(orgcard.data.extensions.tavern_helper.scripts[0].content)()
 await tick();assert(messages[1].message.includes('尚未創立組織')&&messages[1].message.includes('未加入組織')&&injection.includes('燈塔'))
 console.log('8 organization combinations, generated runtime, migration, independent membership & founding OK')
+
+const wizard=migrate({studio:3,id:'magic',log:[],s:{theme:'魔法世界',role:'旅行者',mode:'自由沙盒',law:'遵守魔法規則',mods:'資源、骰子',resource:'精神力',cap:'20',regen:'10',fee:'2',risk:'11',start:'山間',title:'旅程'}})
+assert.equal(wizard.s.usage,'施法')
+loadDoc(wizard);assert(nodes.sheet.innerHTML.includes('每次施法'));assert.equal(current(),undefined)
+const we=engine(wizard.s,{},[clock,testAPI.power,testAPI.dice],17)
+let walk={分鐘:5,風險:true,施法紀錄:[],補給:0,補給依據:''}
+assert.equal(we.apply(we.initial,walk).存量,20)
+const cast={...walk,施法紀錄:['照明術']}
+assert.equal(we.apply(we.initial,cast).存量,18)
+assert.equal(we.apply(we.initial,{...cast,風險:false}).存量,18)
+assert.equal(we.apply(we.initial,{...cast,施法紀錄:['照明術','照明術']}).存量,16)
+let drained=we.apply(we.initial,{...cast,施法紀錄:Array(10).fill('照明術')})
+assert.equal(drained.存量,0)
+assert.throws(()=>we.apply(drained,cast))
+assert.equal(we.apply(drained,{...walk,分鐘:1440}).存量,10)
+assert.throws(()=>we.apply(we.initial,{...cast,行動次數:1}))
+let spellCard=compile(wizard.s,{...content,pool:{}}).card
+assert(!JSON.stringify(spellCard).includes('特殊行動'))
+messages=[{role:'assistant',message_id:0,message:spellCard.first_mes},{role:'assistant',message_id:1,message:'施法\n<WorldLedger>'+JSON.stringify(cast)+'</WorldLedger>'}]
+new Function(spellCard.data.extensions.tavern_helper.scripts[0].content)()
+await tick();assert(messages[1].message.includes('精神力 18/20'))
+assert.equal(calls,2)
+console.log('spell migration, risk without cost, cast once, repeat, overdraft, daily recovery, export OK')
 
 })()
